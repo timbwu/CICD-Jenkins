@@ -38,6 +38,9 @@ pipeline {
                         --name cicd-jenkins \
                         --restart unless-stopped \
                         cicd-jenkins:latest
+
+                    sleep 2
+                    docker logs cicd-jenkins
                 '''
             }
         }
