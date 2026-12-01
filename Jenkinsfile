@@ -14,12 +14,6 @@ pipeline {
             }
         }
 
-        stage('Python Version') {
-            steps {
-                sh "${PYTHON} --version"
-            }
-        }
-
         stage('Run Tests') {
             steps {
                 echo 'Running unit tests...'
@@ -32,6 +26,19 @@ pipeline {
         stage('Run Application') {
             steps {
                 sh "${PYTHON} app.py"
+            }
+        }
+
+        stage('Docker Deployment') {
+            steps {
+                sh '''
+                    docker build -t cicd-jenkins:latest .
+                    docker rm -f cicd-jenkins || true
+                    docker run -d \
+                        --name cicd-jenkins \
+                        --restart unless-stopped \
+                        cicd-jenkins:latest
+                '''
             }
         }
     }
